@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox styleClass="content-area" spacing="20"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.eventms.view.MyRegistrationsController"
+      stylesheets="@../css/style.css">
+
+    <Label text="📝 My Registrations" styleClass="label-title"/>
+    <Label text="Events you have registered for." styleClass="label-subtitle"/>
+
+    <!-- Summary chips -->
+    <HBox fx:id="summaryRow" spacing="16"/>
+
+    <TableView fx:id="table" styleClass="table-view"
+               VBox.vgrow="ALWAYS" columnResizePolicy="CONSTRAINED_RESIZE_POLICY">
+        <columns>
+            <TableColumn fx:id="colEvent"   text="Event Name"     minWidth="200"/>
+            <TableColumn fx:id="colDate"    text="Registered On"/>
+            <TableColumn fx:id="colPayment" text="Payment Status"/>
+            <TableColumn fx:id="colAttend"  text="Attended"/>
+        </columns>
+    </TableView>
+
+    <!-- Empty state -->
+    <VBox fx:id="emptyBox" styleClass="card" spacing="10" visible="false" managed="false">
+        <Label text="😕 You have not registered for any events yet." styleClass="label-section"/>
+        <Label text="Go to Events to browse and register." styleClass="label-muted"/>
+    </VBox>
+
+</VBox>

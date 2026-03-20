@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.eventms.view.RegisterFXMLController"
+            stylesheets="@../css/style.css"
+            prefWidth="950" prefHeight="680">
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+            <VBox alignment="CENTER" style="-fx-background-color: #F1F5F9;" fillWidth="true">
+                <padding><Insets top="40" bottom="40"/></padding>
+
+                <VBox styleClass="card" maxWidth="480" spacing="14" alignment="TOP_LEFT">
+
+                    <Label text="Create Account" styleClass="label-title"/>
+                    <Label text="Register as a participant to join events."
+                           styleClass="label-subtitle"/>
+
+                    <Label text="Username" styleClass="label-form"/>
+                    <TextField fx:id="usernameField" promptText="Username"
+                               styleClass="input-field" maxWidth="Infinity"/>
+
+                    <Label text="Password" styleClass="label-form"/>
+                    <PasswordField fx:id="passwordField" promptText="Password (min 6 chars)"
+                                  styleClass="input-field" maxWidth="Infinity"/>
+
+                    <Label text="Confirm Password" styleClass="label-form"/>
+                    <PasswordField fx:id="confirmField" promptText="Confirm Password"
+                                  styleClass="input-field" maxWidth="Infinity"/>
+
+                    <Label text="Email" styleClass="label-form"/>
+                    <TextField fx:id="emailField" promptText="Email"
+                               styleClass="input-field" maxWidth="Infinity"/>
+
+                    <Label text="Phone" styleClass="label-form"/>
+                    <TextField fx:id="phoneField" promptText="Phone Number"
+                               styleClass="input-field" maxWidth="Infinity"/>
+
+                    <Label text="City" styleClass="label-form"/>
+                    <TextField fx:id="cityField" promptText="City"
+                               styleClass="input-field" maxWidth="Infinity"/>
+
+                    <Label fx:id="errorLabel" styleClass="label-error" wrapText="true"/>
+
+                    <Button text="Register" styleClass="btn-success"
+                            maxWidth="Infinity" onAction="#handleRegister"/>
+                    <Button text="← Back to Login" styleClass="btn-secondary"
+                            maxWidth="Infinity" onAction="#handleBack"/>
+
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

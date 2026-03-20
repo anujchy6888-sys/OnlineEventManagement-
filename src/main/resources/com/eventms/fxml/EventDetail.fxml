@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<ScrollPane fitToWidth="true" styleClass="scroll-pane"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.eventms.view.EventDetailController"
+            stylesheets="@../css/style.css">
+
+    <VBox styleClass="content-area" spacing="20">
+
+        <!-- Back button -->
+        <Button text="← Back to Events" styleClass="btn-secondary" onAction="#handleBack"/>
+
+        <!-- Event header card -->
+        <VBox styleClass="card" spacing="14">
+
+            <!-- Name + badges -->
+            <Label fx:id="eventNameLabel" styleClass="label-title"/>
+            <HBox spacing="8">
+                <Label fx:id="typeBadge"   styleClass="badge-blue"/>
+                <Label fx:id="statusBadge" styleClass="badge-green"/>
+            </HBox>
+            <Label fx:id="descLabel" styleClass="label-muted" wrapText="true"/>
+
+            <Separator/>
+
+            <!-- Detail grid -->
+            <GridPane hgap="32" vgap="8">
+                <VBox GridPane.columnIndex="0" spacing="2">
+                    <Label text="📆 Date" styleClass="label-muted"/>
+                    <Label fx:id="dateLabel" styleClass="label-form"/>
+                </VBox>
+                <VBox GridPane.columnIndex="1" spacing="2">
+                    <Label text="📍 Venue" styleClass="label-muted"/>
+                    <Label fx:id="venueLabel" styleClass="label-form"/>
+                </VBox>
+                <VBox GridPane.columnIndex="2" spacing="2">
+                    <Label text="💰 Price" styleClass="label-muted"/>
+                    <Label fx:id="priceLabel" styleClass="label-form"/>
+                </VBox>
+                <VBox GridPane.columnIndex="3" spacing="2">
+                    <Label text="👥 Capacity" styleClass="label-muted"/>
+                    <Label fx:id="capacityLabel" styleClass="label-form"/>
+                </VBox>
+            </GridPane>
+
+            <!-- Action row -->
+            <HBox fx:id="actionRow" spacing="12" alignment="CENTER_LEFT"/>
+
+        </VBox>
+
+        <!-- Registrations table (admin only, toggled in code) -->
+        <VBox fx:id="registrationsCard" styleClass="card" spacing="12">
+            <Label text="📋 Registered Participants" styleClass="label-section"/>
+            <TableView fx:id="regsTable" styleClass="table-view"
+                       prefHeight="280" columnResizePolicy="CONSTRAINED_RESIZE_POLICY">
+                <columns>
+                    <TableColumn fx:id="regColName"    text="Participant" minWidth="140"/>
+                    <TableColumn fx:id="regColDate"    text="Registered On"/>
+                    <TableColumn fx:id="regColPayment" text="Payment"/>
+                    <TableColumn fx:id="regColAttend"  text="Attended"/>
+                    <TableColumn fx:id="regColAction"  text="Actions" minWidth="200"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

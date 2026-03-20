@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run EventMS",
+            "request": "launch",
+            "mainClass": "com.eventms.view.MainApp",
+            "projectName": "EventManagementSystem",
+            "vmArgs": "--module-path ${env:PATH_TO_FX} --add-modules javafx.controls,javafx.fxml"
+        },
+        {
+            "type": "java",
+            "name": "Debug EventMS",
+            "request": "launch",
+            "mainClass": "com.eventms.view.MainApp",
+            "projectName": "EventManagementSystem",
+            "vmArgs": "--module-path ${env:PATH_TO_FX} --add-modules javafx.controls,javafx.fxml",
+            "console": "integratedTerminal"
+        }
+    ]
+}

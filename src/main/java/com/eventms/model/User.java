@@ -1,0 +1,54 @@
+package com.eventms.model;
+
+/**
+ * Abstract base class demonstrating ABSTRACTION and ENCAPSULATION (OOP Concepts).
+ * Admin and Participant both inherit from this class (INHERITANCE).
+ */
+public abstract class User {
+
+    // ENCAPSULATION: private fields with getters/setters
+    private int userId;
+    private String username;
+    private String password;
+    private String email;
+    private String phone;
+    private String role; // "ADMIN" or "PARTICIPANT"
+
+    public User() {}
+
+    public User(int userId, String username, String password, String email, String phone, String role) {
+        this.userId = userId;
+        this.username = username;
+        this.password = password;
+        this.email = email;
+        this.phone = phone;
+        this.role = role;
+    }
+
+    // ABSTRACTION: Abstract method — each subclass defines dashboard access
+    public abstract String getDashboardTitle();
+
+    // Getters and Setters (ENCAPSULATION)
+    public int getUserId() { return userId; }
+    public void setUserId(int userId) { this.userId = userId; }
+
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
+
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
+
+    @Override
+    public String toString() {
+        return "User{id=" + userId + ", username=" + username + ", role=" + role + "}";
+    }
+}

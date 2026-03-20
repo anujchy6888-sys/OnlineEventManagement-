@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<ScrollPane fitToWidth="true" styleClass="scroll-pane"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.eventms.view.HomePanelController"
+            stylesheets="@../css/style.css">
+
+    <VBox styleClass="content-area" spacing="24">
+
+        <!-- Header -->
+        <VBox spacing="4">
+            <Label fx:id="welcomeLabel" styleClass="label-title"/>
+            <Label text="Here's an overview of your event management system." styleClass="label-subtitle"/>
+        </VBox>
+
+        <!-- Stat cards row -->
+        <HBox spacing="16" fillHeight="true">
+            <VBox styleClass="stat-card-blue" spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="📅" styleClass="stat-icon"/>
+                <Label fx:id="statTotalEvents" text="0" styleClass="stat-value"/>
+                <Label text="Total Events" styleClass="stat-label"/>
+            </VBox>
+            <VBox styleClass="stat-card-purple" spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="🔔" styleClass="stat-icon"/>
+                <Label fx:id="statUpcoming" text="0" styleClass="stat-value"/>
+                <Label text="Upcoming" styleClass="stat-label"/>
+            </VBox>
+            <VBox styleClass="stat-card-green" spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="📝" styleClass="stat-icon"/>
+                <Label fx:id="statRegistrations" text="0" styleClass="stat-value"/>
+                <Label text="Registrations" styleClass="stat-label"/>
+            </VBox>
+            <VBox styleClass="stat-card-orange" spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="👥" styleClass="stat-icon"/>
+                <Label fx:id="statParticipants" text="0" styleClass="stat-value"/>
+                <Label text="Participants" styleClass="stat-label"/>
+            </VBox>
+        </HBox>
+
+        <!-- Quick guide card -->
+        <VBox styleClass="card" spacing="10">
+            <Label text="📌 Quick Start Guide" styleClass="label-section"/>
+            <Label fx:id="guideText" styleClass="label-muted" wrapText="true"/>
+        </VBox>
+
+        <!-- Upcoming events list -->
+        <VBox styleClass="card" spacing="12">
+            <Label text="🗓 Upcoming Events" styleClass="label-section"/>
+            <VBox fx:id="upcomingList" spacing="8"/>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

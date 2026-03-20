@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<ScrollPane fitToWidth="true" styleClass="scroll-pane"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.eventms.view.ReportsPanelController"
+            stylesheets="@../css/style.css">
+
+    <VBox styleClass="content-area" spacing="24">
+
+        <Label text="📊 Reports &amp; Analytics" styleClass="label-title"/>
+        <Label fx:id="subtitleLabel" styleClass="label-subtitle"/>
+
+        <!-- Stat cards row 1 -->
+        <HBox fx:id="statsRow1" spacing="16"/>
+
+        <!-- Stat cards row 2 (admin only) -->
+        <HBox fx:id="statsRow2" spacing="16"/>
+
+        <!-- Per-event breakdown (admin) or personal list (participant) -->
+        <VBox fx:id="breakdownCard" styleClass="card" spacing="12">
+            <Label fx:id="breakdownTitle" styleClass="label-section"/>
+            <VBox fx:id="breakdownList" spacing="10"/>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

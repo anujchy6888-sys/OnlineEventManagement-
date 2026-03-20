@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.eventms.view.DashboardFXMLController"
+            stylesheets="@../css/style.css"
+            prefWidth="1150" prefHeight="720">
+
+    <!-- ── Sidebar ── -->
+    <left>
+        <VBox styleClass="sidebar" fillWidth="true">
+
+            <!-- Logo -->
+            <VBox styleClass="sidebar-logo-box" spacing="4">
+                <Label text="🗓 EventMS" styleClass="sidebar-logo-text"/>
+                <Label fx:id="roleLabel" styleClass="sidebar-role-label"/>
+            </VBox>
+
+            <!-- User info -->
+            <VBox styleClass="sidebar-user-box" spacing="2">
+                <Label fx:id="usernameLabel" styleClass="sidebar-username"/>
+                <Label fx:id="emailLabel"    styleClass="sidebar-email"/>
+            </VBox>
+
+            <!-- Nav buttons -->
+            <VBox fx:id="menuBox" styleClass="sidebar-menu" spacing="2" fillWidth="true">
+                <Button fx:id="btnHome"         text="🏠  Home"              styleClass="sidebar-btn" maxWidth="Infinity" onAction="#navHome"/>
+                <Button fx:id="btnEvents"       text="📅  Events"            styleClass="sidebar-btn" maxWidth="Infinity" onAction="#navEvents"/>
+                <Button fx:id="btnCreateEvent"  text="➕  Create Event"      styleClass="sidebar-btn" maxWidth="Infinity" onAction="#navCreateEvent"/>
+                <Button fx:id="btnAllRegs"      text="📋  All Registrations" styleClass="sidebar-btn" maxWidth="Infinity" onAction="#navAllRegistrations"/>
+                <Button fx:id="btnParticipants" text="👥  Participants"      styleClass="sidebar-btn" maxWidth="Infinity" onAction="#navParticipants"/>
+                <Button fx:id="btnMyRegs"       text="📝  My Registrations"  styleClass="sidebar-btn" maxWidth="Infinity" onAction="#navMyRegistrations"/>
+                <Button fx:id="btnReports"      text="📊  Reports"           styleClass="sidebar-btn" maxWidth="Infinity" onAction="#navReports"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Logout -->
+            <VBox style="-fx-padding: 8;">
+                <Button text="🚪  Logout" styleClass="sidebar-logout"
+                        maxWidth="Infinity" onAction="#handleLogout"/>
+            </VBox>
+
+        </VBox>
+    </left>
+
+    <!-- ── Dynamic content area (panels swap here) ── -->
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: #F1F5F9;"/>
+    </center>
+
+</BorderPane>

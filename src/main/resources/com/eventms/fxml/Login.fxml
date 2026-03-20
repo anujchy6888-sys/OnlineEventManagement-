@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.eventms.view.LoginFXMLController"
+            stylesheets="@../css/style.css"
+            prefWidth="950" prefHeight="620">
+
+    <!-- ── Left brand panel ── -->
+    <left>
+        <VBox styleClass="login-brand-panel" spacing="16" alignment="CENTER">
+            <Label text="🗓" styleClass="login-brand-icon"/>
+            <Label text="EventMS" styleClass="login-brand-title"/>
+            <Label text="Online Event Management System"
+                   styleClass="login-brand-tagline" wrapText="true" maxWidth="260"/>
+            <Separator/>
+            <Label text="University of Bedfordshire&#10;BSc (Hons) Software Engineering&#10;Principles of Programming &amp; Data Structures"
+                   styleClass="login-brand-desc" wrapText="true" maxWidth="260" textAlignment="CENTER"/>
+        </VBox>
+    </left>
+
+    <!-- ── Right login form ── -->
+    <center>
+        <VBox styleClass="login-form-panel" spacing="0" alignment="TOP_CENTER">
+            <padding><Insets top="50" right="60" bottom="40" left="60"/></padding>
+
+            <Label text="Sign In" styleClass="label-title"/>
+            <Label text="Enter your credentials to continue" styleClass="label-subtitle"/>
+
+            <VBox spacing="14" maxWidth="360">
+                <VBox.margin><Insets top="28"/></VBox.margin>
+
+                <Label text="Username" styleClass="label-form"/>
+                <TextField fx:id="usernameField" promptText="Enter username"
+                           styleClass="input-field" maxWidth="Infinity"/>
+
+                <Label text="Password" styleClass="label-form"/>
+                <PasswordField fx:id="passwordField" promptText="Enter password"
+                               styleClass="input-field" maxWidth="Infinity"
+                               onAction="#handleLogin"/>
+
+                <Label fx:id="errorLabel" styleClass="label-error" wrapText="true"/>
+
+                <Button text="Sign In →" styleClass="btn-primary"
+                        maxWidth="Infinity" onAction="#handleLogin"/>
+
+                <Separator/>
+
+                <Label text="Don't have an account?" styleClass="label-muted"/>
+                <Button text="Create Account" styleClass="btn-secondary"
+                        maxWidth="Infinity" onAction="#handleRegister"/>
+
+                <!-- Demo hint -->
+                <VBox styleClass="login-hint-box" spacing="4">
+                    <Label text="Demo Credentials" styleClass="login-hint-title"/>
+                    <Label text="Admin:        admin / admin123" styleClass="login-hint-line"/>
+                    <Label text="Participant:  ram / ram123" styleClass="login-hint-line"/>
+                </VBox>
+            </VBox>
+        </VBox>
+    </center>
+
+</BorderPane>

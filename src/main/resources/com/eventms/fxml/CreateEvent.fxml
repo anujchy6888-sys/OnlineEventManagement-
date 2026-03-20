@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<ScrollPane fitToWidth="true" styleClass="scroll-pane"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.eventms.view.CreateEventController"
+            stylesheets="@../css/style.css">
+
+    <VBox styleClass="content-area" spacing="24">
+
+        <Label text="➕ Create New Event" styleClass="label-title"/>
+        <Label text="Fill in the details below to add a new event." styleClass="label-subtitle"/>
+
+        <VBox styleClass="card" spacing="14" maxWidth="680">
+
+            <Label text="Event Name *" styleClass="label-form"/>
+            <TextField fx:id="nameField" promptText="Event Name"
+                       styleClass="input-field" maxWidth="Infinity"/>
+
+            <Label text="Event Type *" styleClass="label-form"/>
+            <ComboBox fx:id="typeBox" styleClass="input-field" maxWidth="Infinity"/>
+
+            <Label text="Description" styleClass="label-form"/>
+            <TextArea fx:id="descField" promptText="Description (optional)"
+                      styleClass="input-field" maxWidth="Infinity" prefRowCount="3"/>
+
+            <Label text="Event Date *" styleClass="label-form"/>
+            <DatePicker fx:id="datePicker" styleClass="input-field" maxWidth="Infinity"/>
+
+            <Label text="Venue" styleClass="label-form"/>
+            <TextField fx:id="venueField" promptText="Venue"
+                       styleClass="input-field" maxWidth="Infinity"/>
+
+            <HBox spacing="16">
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Capacity" styleClass="label-form"/>
+                    <TextField fx:id="capacityField" promptText="Default: 100"
+                               styleClass="input-field" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="6" HBox.hgrow="ALWAYS">
+                    <Label text="Price (NPR)" styleClass="label-form"/>
+                    <TextField fx:id="priceField" promptText="Default: 0"
+                               styleClass="input-field" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <Label fx:id="errorLabel" styleClass="label-error" wrapText="true"/>
+
+            <HBox spacing="12">
+                <Button text="Create Event" styleClass="btn-success" onAction="#handleCreate"/>
+                <Button text="Cancel"       styleClass="btn-secondary" onAction="#handleCancel"/>
+            </HBox>
+
+        </VBox>
+    </VBox>
+</ScrollPane>

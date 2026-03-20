@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox styleClass="content-area" spacing="20"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.eventms.view.RegistrationsPanelController"
+      stylesheets="@../css/style.css">
+
+    <Label text="📋 All Registrations" styleClass="label-title"/>
+    <Label text="Manage participant registrations, payments, and attendance." styleClass="label-subtitle"/>
+
+    <TextField fx:id="searchField" promptText="🔍  Search by participant or event name..."
+               styleClass="input-field" prefWidth="360" onKeyReleased="#applyFilter"/>
+
+    <TableView fx:id="table" styleClass="table-view"
+               VBox.vgrow="ALWAYS" columnResizePolicy="CONSTRAINED_RESIZE_POLICY">
+        <columns>
+            <TableColumn fx:id="colId"          text="#"             maxWidth="55"/>
+            <TableColumn fx:id="colParticipant" text="Participant"   minWidth="120"/>
+            <TableColumn fx:id="colEvent"       text="Event"         minWidth="160"/>
+            <TableColumn fx:id="colDate"        text="Date"/>
+            <TableColumn fx:id="colPayment"     text="Payment"/>
+            <TableColumn fx:id="colAttended"    text="Attended"/>
+            <TableColumn fx:id="colAction"      text="Actions"       minWidth="210"/>
+        </columns>
+    </TableView>
+
+</VBox>

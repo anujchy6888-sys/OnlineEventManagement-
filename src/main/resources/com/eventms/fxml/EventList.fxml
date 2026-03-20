@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox styleClass="content-area" spacing="20"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.eventms.view.EventListController"
+      stylesheets="@../css/style.css">
+
+    <!-- Header -->
+    <VBox spacing="4">
+        <Label text="📅 All Events" styleClass="label-title"/>
+        <Label text="Browse and manage all events." styleClass="label-subtitle"/>
+    </VBox>
+
+    <!-- Search & filter bar -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="🔍  Search by event name or type..."
+                   styleClass="input-field" prefWidth="320"
+                   onKeyReleased="#applyFilter"/>
+        <ComboBox fx:id="statusFilter" styleClass="input-field"
+                  onAction="#applyFilter"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="eventsTable" styleClass="table-view"
+               VBox.vgrow="ALWAYS" columnResizePolicy="CONSTRAINED_RESIZE_POLICY">
+        <columns>
+            <TableColumn fx:id="colName"   text="Event Name"   minWidth="180"/>
+            <TableColumn fx:id="colType"   text="Type"/>
+            <TableColumn fx:id="colDate"   text="Date"/>
+            <TableColumn fx:id="colVenue"  text="Venue"/>
+            <TableColumn fx:id="colPrice"  text="Price (NPR)"/>
+            <TableColumn fx:id="colCap"    text="Capacity"/>
+            <TableColumn fx:id="colStatus" text="Status"/>
+            <TableColumn fx:id="colAction" text="Action"       minWidth="120"/>
+        </columns>
+    </TableView>
+
+</VBox>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<VBox styleClass="content-area" spacing="20"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.eventms.view.ParticipantsPanelController"
+      stylesheets="@../css/style.css">
+
+    <Label text="👥 All Participants" styleClass="label-title"/>
+    <Label text="List of all registered participants in the system." styleClass="label-subtitle"/>
+
+    <HBox spacing="16" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="🔍  Search participants..."
+                   styleClass="input-field" prefWidth="300" onKeyReleased="#applyFilter"/>
+        <Label fx:id="countLabel" styleClass="label-muted"/>
+    </HBox>
+
+    <TableView fx:id="table" styleClass="table-view"
+               VBox.vgrow="ALWAYS" columnResizePolicy="CONSTRAINED_RESIZE_POLICY">
+        <columns>
+            <TableColumn fx:id="colId"       text="ID"       maxWidth="60"/>
+            <TableColumn fx:id="colUsername" text="Username" minWidth="120"/>
+            <TableColumn fx:id="colEmail"    text="Email"    minWidth="180"/>
+            <TableColumn fx:id="colPhone"    text="Phone"/>
+            <TableColumn fx:id="colCity"     text="City"/>
+        </columns>
+    </TableView>
+
+</VBox>
